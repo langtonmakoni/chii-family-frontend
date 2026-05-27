@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chii Compass | family.chii.africa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap');
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .heading { font-family: 'Playfair Display', Georgia, serif; }
+        .compass-container {
+            width: 280px;
+            height: 280px;
+            position: relative;
+            margin: 0 auto;
+        }
+        .compass {
+            width: 100%;
+            height: 100%;
+            border: 12px solid #3F2A1E;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #F5E6D3 0%, #E8D5B7 100%);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4), inset 0 0 60px rgba(63,42,30,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .compass::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 40% 40%, rgba(255,255,255,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .compass-face {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 220px;
+            height: 220px;
+            transform: translate(-50%, -50%);
+            border: 4px solid #3F2A1E;
+            border-radius: 50%;
+        }
+        .compass-needle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 12px;
+            height: 120px;
+            background: linear-gradient(to bottom, #8B0000 0%, #B22222 40%, #3F2A1E 50%, #3F2A1E 100%);
+            transform-origin: bottom center;
+            transform: translate(-50%, -100%);
+            transition: transform 0.1s ease-out;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+            z-index: 10;
+            border-radius: 6px 6px 2px 2px;
+        }
+        .compass-needle::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            background: #3F2A1E;
+            border-radius: 50%;
+            border: 3px solid #F5E6D3;
+        }
+        .cardinal {
+            position: absolute;
+            font-weight: 700;
+            color: #3F2A1E;
+            font-size: 1.1rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .degree {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #3F2A1E;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .african-pattern {
+            background-image: url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill-rule=%22evenodd%22%3E%3Cpath fill=%22%233F2A1E%22 fill-opacity=%220.08%22 d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-10V8h-2v16h-4v2h4v4h2v-4h4v-2h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 6v-4H4v4H0v2h4v4h2V8h4V6H6z%22/%3E%3C/g%3E%3C/svg%27');
+            background-size: 60px 60px;
+        }
+    </style>
+</head>
+<body class="bg-[#F5E6D3] text-[#3F2A1E]">
+    <div class="max-w-md mx-auto min-h-screen p-6 flex flex-col">
+        <!-- Header with family.chii.africa branding -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="heading text-4xl font-bold tracking-tighter">CHII</h1>
+                <p class="text-sm tracking-[3px] text-[#8B5E3C] -mt-1">COMPASS</p>
+                <p class="text-[10px] text-[#8B5E3C]">family.chii.africa</p>
+            </div>
+            <div class="text-right">
+                <div class="text-xs px-3 py-1 bg-[#3F2A1E] text-[#F5E6D3] rounded-full inline-block">v0.1 • SOVEREIGN</div>
+                <p class="text-[10px] text-[#8B5E3C] mt-0.5">Family Roots • Legacy Land</p>
+            </div>
+        </div>
+
+        <div class="text-center mb-6">
+            <p class="text-lg font-semibold">Orient Your Family Legacy</p>
+            <p class="text-sm text-[#8B5E3C]">Mark. Navigate. Verify. Together.</p>
+        </div>
+
+        <!-- Compass -->
+        <div class="compass-container mb-8">
+            <div class="compass african-pattern" id="compass">
+                <div class="compass-face">
+                    <!-- Cardinal Points -->
+                    <div class="cardinal" style="top: 12px; left: 50%; transform: translateX(-50%)">N</div>
+                    <div class="cardinal" style="bottom: 12px; left: 50%; transform: translateX(-50%)">S</div>
+                    <div class="cardinal" style="left: 12px; top: 50%; transform: translateY(-50%)">W</div>
+                    <div class="cardinal" style="right: 12px; top: 50%; transform: translateY(-50%)">E</div>
+                    
+                    <!-- Degree Display -->
+                    <div class="degree" id="degree">--</div>
+                    
+                    <!-- Needle -->
+                    <div class="compass-needle" id="needle" style="transform: translate(-50%, -100%) rotate(0deg);"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info -->
+        <div class="bg-white/70 backdrop-blur rounded-3xl p-5 mb-6 border border-[#3F2A1E]/10">
+            <div class="flex justify-between items-center mb-3">
+                <div>
+                    <div class="text-xs text-[#8B5E3C]">HEADING</div>
+                    <div class="text-3xl font-bold tabular-nums" id="heading">---°</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-xs text-[#8B5E3C]">DIRECTION</div>
+                    <div class="text-2xl font-semibold" id="direction">---</div>
+                </div>
+            </div>
+            <div class="text-[10px] text-[#8B5E3C] flex items-center gap-2">
+                <div class="w-2 h-2 bg-emerald-600 rounded-full animate-pulse"></div>
+                <span id="status">Calibrating sensors... Tap to activate</span>
+            </div>
+        </div>
+
+        <!-- Actions aligned to Chii Family Vision -->
+        <div class="grid grid-cols-2 gap-3 mb-8">
+            <button onclick="markLegacySite()" 
+                    class="bg-[#3F2A1E] hover:bg-[#2A1F15] transition-colors text-[#F5E6D3] py-4 px-4 rounded-2xl text-sm font-semibold flex flex-col items-center justify-center gap-1">
+                <span>🌱</span>
+                <span>MARK FAMILY LEGACY SITE</span>
+                <span class="text-[10px] opacity-70">Geo-tag with family compass</span>
+            </button>
+            
+            <button onclick="verifyCarbonPlot()" 
+                    class="bg-white hover:bg-[#F5E6D3] transition-colors border border-[#3F2A1E] py-4 px-4 rounded-2xl text-sm font-semibold flex flex-col items-center justify-center gap-1">
+                <span>🌍</span>
+                <span>VERIFY FAMILY CARBON PLOT</span>
+                <span class="text-[10px] opacity-70">For shared CHII credits</span>
+            </button>
+        </div>
+
+        <div class="mt-auto">
+            <div class="text-center text-[10px] text-[#8B5E3C]">
+                Powered by ancestral wisdom + device precision<br>
+                <span class="font-semibold">family.chii.africa</span> • Eternal Family Co-Creation
+            </div>
+            
+            <button onclick="requestPermission()" 
+                    class="mt-4 w-full py-3 text-sm bg-[#8B5E3C] text-white rounded-2xl font-medium hover:bg-[#6B4429] transition-colors">
+                ACTIVATE DEVICE COMPASS
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentHeading = 0;
+        let isActive = false;
+
+        function getCardinalDirection(degrees) {
+            const directions = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+            const index = Math.round(degrees / 22.5) % 16;
+            return directions[index];
+        }
+
+        function updateCompass(heading) {
+            currentHeading = heading;
+            
+            const needle = document.getElementById('needle');
+            needle.style.transform = `translate(-50%, -100%) rotate(${heading}deg)`;
+            
+            document.getElementById('degree').innerText = Math.round(heading);
+            document.getElementById('heading').innerText = Math.round(heading) + '°';
+            document.getElementById('direction').innerText = getCardinalDirection(heading);
+            
+            document.getElementById('status').innerHTML = 
+                `<span class="text-emerald-600">●</span> Locked • ${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}`;
+        }
+
+        function handleOrientation(event) {
+            if (event.alpha !== null) {
+                let heading = event.alpha;
+                updateCompass(heading);
+            }
+        }
+
+        async function requestPermission() {
+            const statusEl = document.getElementById('status');
+            
+            if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                try {
+                    const permission = await DeviceOrientationEvent.requestPermission();
+                    if (permission === 'granted') {
+                        window.addEventListener('deviceorientation', handleOrientation);
+                        statusEl.innerHTML = '<span class="text-emerald-600">●</span> Permission granted. Move device to calibrate.';
+                        isActive = true;
+                    } else {
+                        statusEl.innerHTML = 'Permission denied. Using simulation mode.';
+                        startSimulation();
+                    }
+                } catch (error) {
+                    statusEl.innerHTML = 'Permission error. Simulation active.';
+                    startSimulation();
+                }
+            } else {
+                if (window.DeviceOrientationEvent) {
+                    window.addEventListener('deviceorientation', handleOrientation);
+                    statusEl.innerHTML = '<span class="text-emerald-600">●</span> Sensors active. Calibrate by moving device.';
+                    isActive = true;
+                } else {
+                    statusEl.innerHTML = 'No orientation sensor. Simulation mode engaged.';
+                    startSimulation();
+                }
+            }
+        }
+
+        let simInterval;
+        function startSimulation() {
+            if (simInterval) clearInterval(simInterval);
+            const statusEl = document.getElementById('status');
+            statusEl.innerHTML = '<span class="text-amber-600">●</span> Simulation • Tap compass to rotate';
+            
+            let simHeading = 45;
+            simInterval = setInterval(() => {
+                if (!isActive) {
+                    simHeading = (simHeading + 1.5) % 360;
+                    updateCompass(simHeading);
+                }
+            }, 120);
+            
+            const compassEl = document.getElementById('compass');
+            compassEl.onclick = () => {
+                if (!isActive) {
+                    simHeading = (simHeading + 45) % 360;
+                    updateCompass(simHeading);
+                }
+            };
+        }
+
+        function markLegacySite() {
+            const heading = Math.round(currentHeading);
+            const dir = getCardinalDirection(currentHeading);
+            
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((position) => {
+                    const { latitude, longitude } = position.coords;
+                    alert(`🌱 FAMILY LEGACY SITE MARKED\n\nHeading: ${heading}° (${dir})\nLocation: ${latitude.toFixed(5)}, ${longitude.toFixed(5)}\n\nAnchored for your family on family.chii.africa. Ready to link to roots, homestead, and shared carbon ledger.`);
+                }, () => {
+                    alert(`🌱 FAMILY LEGACY SITE MARKED (Demo)\n\nHeading: ${heading}° (${dir})\n\nIn production: Synced to family.chii.africa ledger for multi-generational legacy tracking.`);
+                });
+            } else {
+                alert(`🌱 FAMILY LEGACY SITE MARKED\nHeading: ${heading}° (${dir})\n\n(Offline — syncs to family.chii.africa when connected)`);
+            }
+        }
+
+        function verifyCarbonPlot() {
+            const heading = Math.round(currentHeading);
+            alert(`🌍 FAMILY CARBON PLOT VERIFICATION\n\nOrientation: ${heading}° ${getCardinalDirection(currentHeading)}\n\nThis bearing supports family-shared carbon credit verification on Chii platform.\n\nNext: Auto-link to e-Chimusika B2B trust and family roots mapping.`);
+        }
+
+        window.onload = () => {
+            const statusEl = document.getElementById('status');
+            statusEl.innerHTML = 'Ready • Tap "ACTIVATE DEVICE COMPASS" to begin';
+            
+            setTimeout(() => {
+                if (!isActive) {
+                    updateCompass(127);
+                }
+            }, 800);
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '?') {
+                requestPermission();
+            }
+        });
+    </script>
+</body>
+</html>
